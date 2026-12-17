@@ -1,4 +1,5 @@
 import './App.css'
+
 import About from './components/about/About'
 import Developer from './components/developer/Developer'
 import Footer from './components/footer/Footer'
@@ -7,16 +8,17 @@ import Projects from './components/projects/Projects'
 import Skills from './components/skills/Skills'
 
 function App() {
-
   return (
     <>
-    <Header/>
+      <Header />
+
       <main>
         <Developer />
         <About />
         <Skills />
         <Projects />
       </main>
+
       <Footer />
     </>
   )

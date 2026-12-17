@@ -1,21 +1,30 @@
-import React from 'react'
 import './About.scss'
 import i1 from '../../images/about.jpg'
+import Reveal from '../reveal/Reveal'
 
 export default function About() {
   return (
     <div className='about'>
-        <div className="container">
-          <h2>About Me</h2>
-          <div className="content">
-            <h3>Hello!</h3>
-            <p>My name is Vahagn and I specialize in web development that utilizes HTML, CSS, JS, and REACT etc.</p>
-            <p>I am a highly motivated individual and eternal optimist dedicated to writing clear, concise, robust code that works. Striving to never stop learning and improving.</p>
-            <p>When I'm not coding, I am writing blogs, reading, or picking up some new hands-on art project like photography.</p>
-            <p>I like to have my perspective and belief systems challenged so that I see the world through new eyes.</p>
-          </div>
-          <img src={i1} alt=''/>
-        </div>
+      <div className="container">
+
+        <Reveal as="h2">
+          About Me
+        </Reveal>
+
+        <Reveal className="content" delay={150}>
+          <h3>Hello!</h3>
+          <p>I'm Vahagn, a passionate Full-stack Developer focused on building modern, responsive, and user-friendly web applications using technologies like React, Next.js, Node.js, and NestJS.</p>
+
+          <p>I enjoy working on both frontend and backend, building REST APIs, implementing authentication, and working with databases. I'm also currently exploring Data Analysis and expanding my knowledge in Python and data-driven technologies.</p>
+
+          <p>I'm always eager to learn, take on new challenges, and grow as a developer.</p>
+        </Reveal>
+
+        <Reveal delay={300}>
+          <img src={i1} alt='' />
+        </Reveal>
+
+      </div>
     </div>
   )
 }

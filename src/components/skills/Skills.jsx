@@ -1,5 +1,3 @@
-import React from 'react'
-import './Skills.scss'
 import { RiComputerLine } from 'react-icons/ri'
 import { ImHtmlFive2 } from "react-icons/im";
 import { FaCss3Alt} from "react-icons/fa";
@@ -16,9 +14,8 @@ import { FaGitAlt } from "react-icons/fa";
 import { SiNestjs } from "react-icons/si";
 import { SiPostgresql } from "react-icons/si";
 import { AiOutlinePython } from "react-icons/ai";
-
-
-
+import Reveal from '../reveal/Reveal'
+import './Skills.scss'
 
 
 
@@ -43,32 +40,57 @@ export default function Skills() {
 
   ]
 
-  return (
-    <div className='skill'>
-      <div className="background"></div>
+return (
+  <div className='skill'>
+    <div className="background"></div>
 
-      <div className="container">
-        <h2>Skills</h2>
-        <p>I am striving to never stop learning and improving</p>
-        <div className="content">
-          <div className="box">
-            <RiComputerLine />
-            <p>Web developement</p>
-            <span>HTML·CSS·SCSS·JS·TS <br />REACT·REDUX-TOOLKIT·NODE<br />EXPRESS·NEST·MONGODB<br />MONGOOSE·POSTGRESQL·PYTHON</span>
-          </div>
+    <div className="container">
 
-          <div className="box2">
-                {
-                  list.map((elem,index) => (
-                    <div className="item" key={index}>
-                        <div className="circle" style={{background: elem.color}}>{elem.icon}</div>
-                        <span>{elem.text}</span>
-                    </div>
-                  ))
-                }
-          </div>
+      <Reveal as="h2">
+        Skills
+      </Reveal>
+
+      <Reveal as="p" delay={100}>
+        I am striving to never stop learning and improving
+      </Reveal>
+
+      <div className="content">
+
+        <Reveal className="box" delay={200}>
+          <RiComputerLine />
+          <p>Web developement</p>
+          <span>
+            HTML·CSS·SCSS·JS·TS <br />
+            REACT·REDUX-TOOLKIT·NODE<br />
+            EXPRESS·NEST·MONGODB<br />
+            MONGOOSE·POSTGRESQL·PYTHON
+          </span>
+        </Reveal>
+
+        <div className="box2">
+          {
+            list.map((elem, index) => (
+              <Reveal
+                as="div"
+                className="item"
+                key={index}
+                delay={index * 80}
+              >
+                <div
+                  className="circle"
+                  style={{ background: elem.color }}
+                >
+                  {elem.icon}
+                </div>
+
+                <span>{elem.text}</span>
+              </Reveal>
+            ))
+          }
         </div>
+
       </div>
     </div>
-  )
+  </div>
+)
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import './Header.scss'
 import { FaGithub} from 'react-icons/fa'
 import { HiBars4 } from 'react-icons/hi2'

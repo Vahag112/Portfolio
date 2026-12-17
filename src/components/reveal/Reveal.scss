@@ -1,0 +1,35 @@
+.reveal {
+    --reveal-distance: 30px;
+    --reveal-duration: 600ms;
+    --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    opacity: 0;
+    filter: blur(4px);
+    transform: translate3d(0, var(--reveal-distance), 0) scale(0.98);
+    transition:
+        opacity var(--reveal-duration) var(--reveal-ease),
+        transform var(--reveal-duration) var(--reveal-ease),
+        filter var(--reveal-duration) var(--reveal-ease);
+    will-change: opacity, transform;
+
+    &[data-state='above'] {
+        transform: translate3d(0, calc(var(--reveal-distance) * -1), 0) scale(0.98);
+    }
+
+    &[data-state='visible'] {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal[data-state='above'],
+    .reveal[data-state='below'] {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+    }
+}

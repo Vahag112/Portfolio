@@ -1,10 +1,10 @@
-import React from 'react'
 import './Developer.scss'
 import i1 from '../../images/dev1.png'
 import { FaRegEnvelope } from 'react-icons/fa'
 import { SlLocationPin } from 'react-icons/sl'
 import { FiBriefcase, FiDownload } from 'react-icons/fi'
 import { Typewriter } from 'react-simple-typewriter'
+import Reveal from '../reveal/Reveal'
 
 export default function Developer() {
   const skills = ["HTML", "CSS" , "JS", 'TS' , "REACT" , 'NODE', 'EXPRESS', 'NEST', 'MONGODB', 'MONGOOSE', "POSTGRESQL", 'PYTHON']
@@ -12,9 +12,14 @@ export default function Developer() {
   return (
     <div className='developer'>
       <div className="container">
-        <h2>Developer</h2>
+
+        <Reveal as="h2">
+          Developer
+        </Reveal>
+
         <div className="content">
-          <div className="item">
+
+          <Reveal className="item" delay={80}>
             <div className="box">
               <img src={i1} alt=''/>
               <h3>Vahagn <span>Full-stack developer</span></h3>
@@ -32,8 +37,9 @@ export default function Developer() {
               </div>
             </div>
             <a href="/Panosyan_CV_.pdf" download='Panosyan_CV_.pdf'><button>Download CV<FiDownload /></button></a>
-          </div>
-          <div className="item2">
+          </Reveal>
+
+          <Reveal className="item2" delay={160}>
             <div className="box">
               <h3>Hey <br /> I'm Vahagn,<br /> 
               <Typewriter 
@@ -47,7 +53,7 @@ export default function Developer() {
                   />
               </h3>
               <p>I help business grow by crafting amazing web experiences. If you’re <br /> looking for a developer that likes to get stuff done,</p>
-              <a href="/">let’s talk <div className="circle"><FaRegEnvelope /></div></a>
+              <span className='talk'>let’s talk <div className="circle"><FaRegEnvelope /></div></span>
             </div>
 
             <div className="detal">
@@ -55,9 +61,9 @@ export default function Developer() {
               <p><span>7</span>Development <br /> Tools</p>
               <p><span>1</span>Years of <br /> Experience</p>
             </div>
-          </div>
-        </div>
+          </Reveal>
 
+        </div>
 
       </div>
     </div>

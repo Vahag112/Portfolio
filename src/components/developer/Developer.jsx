@@ -71,9 +71,9 @@ export default function Developer() {
                         </div>
 
                         <div className="detal">
-                            <p><span>2</span>Programming <br /> Languages</p>
-                            <p><span>7</span>Development <br /> Tools</p>
-                            <p><span>1</span>Year of <br /> Experience</p>
+                            <p><span>3</span>Programming <br /> Languages</p>
+                            <p><span>15</span>Development <br /> Tools</p>
+                            <p><span>1+</span>Year of <br /> Experience</p>
                         </div>
                     </Reveal>
 

@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'motion/react'
 
 const EASE = [0.22, 1, 0.36, 1]
 
-// Թաքնված վիճակը՝ ըստ անիմացիայի տեսակի
 const VARIANTS = {
     up: (d) => ({ y: d }),
     down: (d) => ({ y: -d }),
@@ -16,7 +15,6 @@ const VARIANTS = {
 
 const VISIBLE = { x: 0, y: 0, scale: 1, rotateX: 0 }
 
-// 100, 200 → միլիվայրկյան, 0.1, 0.3 → վայրկյան
 const toSeconds = (value) => (value > 10 ? value / 1000 : value)
 
 export default function Reveal({
@@ -54,7 +52,6 @@ export default function Reveal({
             viewport={{ once, amount: 0.15, margin: '0px 0px -40px 0px' }}
             transition={{
                 duration,
-                // delay-ը միայն առաջին հայտնվելու համար է, ոչ թե hover-ի
                 delay: shown ? 0 : toSeconds(delay),
                 ease: EASE,
             }}
@@ -72,7 +69,6 @@ export default function Reveal({
     )
 }
 
-// Վերնագիրը հայտնվում է բառ առ բառ
 export function RevealText({ text, as = 'h2', className = '', delay = 0, stagger = 0.08 }) {
     const reduceMotion = useReducedMotion()
     const Component = motion[as]

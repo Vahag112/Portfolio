@@ -7,44 +7,39 @@ import i6 from '../../images/furnitureShop.png'
 import i7 from '../../images/apple_clone.png'
 import { BsGlobe } from "react-icons/bs";
 import { FaGithub } from "react-icons/fa";
-import Reveal from '../reveal/Reveal'
+import Reveal, { RevealText } from '../reveal/Reveal'
 
 import './Projects.scss'
 
-
-
 export default function Projects() {
     const list = [
-        { img: i2, title: 'Perfume E-commerce', text: 'A full-stack perfume store with authentication, product management, shopping cart, wishlist, and admin dashboard.', linkGithub: 'https://github.com/Vahag112/perfume-ecommerce', span: ['#next', '#scss', '#nestjs', '#postgresql', '#prisma']},
-        { img: i6, title: 'Furniture E-commerce', text: 'E-commerce application featuring JWT authentication and authorization, product management, shopping cart, user profiles, and admin panel.', linkGithub: 'https://github.com/Vahag112/furniture-shop', span: ['#next', '#scss', '#nestjs', '#postgresql', '#prisma']},
+        { img: i2, title: 'Perfume E-commerce', text: 'A full-stack perfume store with authentication, product management, shopping cart, wishlist, and admin dashboard.', linkGithub: 'https://github.com/Vahag112/perfume-ecommerce', span: ['#next', '#scss', '#nestjs', '#postgresql', '#prisma'] },
+        { img: i6, title: 'Furniture E-commerce', text: 'E-commerce application featuring JWT authentication and authorization, product management, shopping cart, user profiles, and admin panel.', linkGithub: 'https://github.com/Vahag112/furniture-shop', span: ['#next', '#scss', '#nestjs', '#postgresql', '#prisma'] },
         { img: i1, title: 'Tic-Tac-Toe', text: 'A modern, interactive twist on the classic Tic-Tac-Toe game, featuring a sleek neon-themed UI and fully responsive layout.', linkVercel: 'https://tic-tac-toe-alpha-eight-52.vercel.app/', linkGithub: 'https://github.com/Vahag112/tic-tac-toe', span: ['#react', '#css'] },
-        { img: i7, title: 'Apple Website Clone', text: "A modern clone of the official Apple website built using React, TypeScript, and SCSS. Replicates Apple's signature clean UI, responsive layout, and slick product displays.", linkVercel: 'https://i-store-showcase.vercel.app/', linkGithub: 'https://github.com/Vahag112/apple-clone', span: ['#react','#typescript', '#scss' ]},
-        { img: i5 , title: 'TodoList' , text:'"A full-stack To-Do application built to manage daily tasks efficiently. It features user authentication, task filtering, and a powerful MERN backend for real-time data persistence."', linkGithub: 'https://github.com/Vahag112/To-Do-List',span: ['#react', '#css', '#express', '#mongodb' , '#mongoose'] },
+        { img: i7, title: 'Apple Website Clone', text: "A modern clone of the official Apple website built using React, TypeScript, and SCSS. Replicates Apple's signature clean UI, responsive layout, and slick product displays.", linkVercel: 'https://i-store-showcase.vercel.app/', linkGithub: 'https://github.com/Vahag112/apple-clone', span: ['#react', '#typescript', '#scss'] },
+        { img: i5, title: 'TodoList', text: 'A full-stack To-Do application built to manage daily tasks efficiently. It features user authentication, task filtering, and a powerful MERN backend for real-time data persistence.', linkGithub: 'https://github.com/Vahag112/To-Do-List', span: ['#react', '#css', '#express', '#mongodb', '#mongoose'] },
         { img: i3, title: 'Hosty', text: 'A sleek, fully responsive web application tailored for the hospitality and hotel industry.', linkVercel: 'https://hosty-nine.vercel.app/', linkGithub: 'https://github.com/Vahag112/hosty', span: ['#react', '#css'] },
-        { img: i4, title: 'Online Shop', text: 'A stylish and fully responsive online storefront crafted for clothing brands.   ', linkVercel: 'https://clothmart-gilt.vercel.app/', linkGithub: 'https://github.com/Vahag112/clothmart', span: ['#javascript', '#css'] }
-
+        { img: i4, title: 'Online Shop', text: 'A stylish and fully responsive online storefront crafted for clothing brands.', linkVercel: 'https://clothmart-gilt.vercel.app/', linkGithub: 'https://github.com/Vahag112/clothmart', span: ['#javascript', '#css'] }
     ]
 
-   return (
-    <div className='projects'>
-        <div className="container">
+    return (
+        <div className='projects'>
+            <div className="container">
 
-            <Reveal as="h2">
-                Projects
-            </Reveal>
+                <RevealText text="Projects" />
 
-            <Reveal as="p" className="text" delay={100}>
-                I had the pleasure of working with these awesome projects
-            </Reveal>
+                <Reveal as="p" className="text" delay={0.15}>
+                    I had the pleasure of working with these awesome projects
+                </Reveal>
 
-            <div className="content">
-                {
-                    list.map((elem, index) => (
+                <div className="content">
+                    {list.map((elem, index) => (
                         <Reveal
-                            as="div"
                             className="item"
-                            key={index}
-                            delay={index * 120}
+                            key={elem.title}
+                            variant="zoom"
+                            hover
+                            delay={(index % 3) * 0.12}
                         >
                             <div className="links">
                                 {elem.linkVercel &&
@@ -65,17 +60,14 @@ export default function Projects() {
                             <p>{elem.text}</p>
 
                             <div className="tools">
-                                {
-                                    elem.span.map((tool, index) => (
-                                        <span key={index}>{tool}</span>
-                                    ))
-                                }
+                                {elem.span.map((tool) => (
+                                    <span key={tool}>{tool}</span>
+                                ))}
                             </div>
                         </Reveal>
-                    ))
-                }
+                    ))}
+                </div>
             </div>
         </div>
-    </div>
-)
+    )
 }

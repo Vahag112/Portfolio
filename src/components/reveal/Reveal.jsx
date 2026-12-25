@@ -1,59 +1,106 @@
-import { useEffect, useRef, useState } from 'react'
-import './Reveal.scss'
+import { useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+
+const EASE = [0.22, 1, 0.36, 1]
+
+// Թաքնված վիճակը՝ ըստ անիմացիայի տեսակի
+const VARIANTS = {
+    up: (d) => ({ y: d }),
+    down: (d) => ({ y: -d }),
+    left: (d) => ({ x: -d }),
+    right: (d) => ({ x: d }),
+    zoom: (d) => ({ y: d / 2, scale: 0.9 }),
+    flip: (d) => ({ y: d, rotateX: -35, transformPerspective: 900 }),
+    fade: () => ({}),
+}
+
+const VISIBLE = { x: 0, y: 0, scale: 1, rotateX: 0 }
+
+// 100, 200 → միլիվայրկյան, 0.1, 0.3 → վայրկյան
+const toSeconds = (value) => (value > 10 ? value / 1000 : value)
 
 export default function Reveal({
     children,
-    delay = 0,
     className = '',
-    as: Tag = 'div',
+    as = 'div',
+    variant = 'up',
+    delay = 0,
     distance = 30,
-    duration = 600,
-    once = false
+    duration = 0.7,
+    blur = 8,
+    once = true,
+    hover = false,
+    ...rest
 }) {
-    const ref = useRef(null)
-    const hasRevealed = useRef(false)
-    const [state, setState] = useState('below')
+    const reduceMotion = useReducedMotion()
+    const [shown, setShown] = useState(false)
+    const Component = motion[as]
 
-    useEffect(() => {
-        const el = ref.current
-        if (!el) return
+    const offset = (VARIANTS[variant] || VARIANTS.up)(distance)
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    hasRevealed.current = true
-                    setState('visible')
-                    if (once) observer.unobserve(entry.target)
-                    return
-                }
+    const hidden = reduceMotion
+        ? { opacity: 0 }
+        : { opacity: 0, filter: `blur(${blur}px)`, ...offset }
 
-                if (once && hasRevealed.current) return
-
-                const rootTop = entry.rootBounds ? entry.rootBounds.top : 0
-                setState(entry.boundingClientRect.top < rootTop ? 'above' : 'below')
-            },
-            {
-                threshold: 0,
-                rootMargin: '0px 0px 12% 0px'
-            }
-        )
-
-        observer.observe(el)
-        return () => observer.disconnect()
-    }, [once])
+    const visible = reduceMotion
+        ? { opacity: 1 }
+        : { opacity: 1, filter: 'blur(0px)', ...VISIBLE, transitionEnd: { filter: 'none' } }
 
     return (
-        <Tag
-            ref={ref}
-            data-state={state}
-            className={`reveal ${className}`}
-            style={{
-                '--reveal-distance': `${distance}px`,
-                '--reveal-duration': `${duration}ms`,
-                transitionDelay: state === 'visible' ? `${delay}ms` : '0ms'
+        <Component
+            className={className}
+            initial={hidden}
+            whileInView={visible}
+            viewport={{ once, amount: 0.15, margin: '0px 0px -40px 0px' }}
+            transition={{
+                duration,
+                // delay-ը միայն առաջին հայտնվելու համար է, ոչ թե hover-ի
+                delay: shown ? 0 : toSeconds(delay),
+                ease: EASE,
             }}
+            onAnimationComplete={() => setShown(true)}
+            onViewportLeave={() => !once && setShown(false)}
+            whileHover={
+                hover && !reduceMotion
+                    ? { y: -8, scale: 1.02, transition: { duration: 0.25, ease: EASE } }
+                    : undefined
+            }
+            {...rest}
         >
             {children}
-        </Tag>
+        </Component>
+    )
+}
+
+// Վերնագիրը հայտնվում է բառ առ բառ
+export function RevealText({ text, as = 'h2', className = '', delay = 0, stagger = 0.08 }) {
+    const reduceMotion = useReducedMotion()
+    const Component = motion[as]
+    const words = text.split(' ')
+
+    return (
+        <Component
+            className={className}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ delayChildren: toSeconds(delay), staggerChildren: stagger }}
+            aria-label={text}
+        >
+            {words.map((word, i) => (
+                <span key={i} aria-hidden="true">
+                    <motion.span
+                        style={{ display: 'inline-block' }}
+                        variants={{
+                            hidden: { opacity: 0, y: reduceMotion ? 0 : '0.6em' },
+                            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+                        }}
+                    >
+                        {word}
+                    </motion.span>
+                    {i < words.length - 1 && ' '}
+                </span>
+            ))}
+        </Component>
     )
 }
